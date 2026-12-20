@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Фотостудия «Сумерки»</title>
+<meta name="claude:search" content="Хоррор-игра про ночную фотостудию в ретро-стиле. К окошку приходят люди и аномалии, у всех разный облик. Людей нужно обслужить: сфотографировать, распечатать, принять оплату и отдать фото, аномалий прогнать. Иногда отключается свет. Похоже на Five Nights at Freddy's и Papers Please.">
+<style>
+:root{--w1:#2b1a0e;--w2:#3d2614;--w3:#5a3a1e;--cream:#e8d6a8;--gold:#d9a441;--red:#b3261e;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:repeating-linear-gradient(90deg,var(--w1) 0 38px,#24150a 38px 40px);color:var(--cream);font:16px/1.35 Georgia,"Times New Roman",serif;display:flex;flex-direction:column;overflow:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,#000b 100%)}
+button{font:inherit}
+.hud{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:linear-gradient(var(--w3),var(--w2));border-bottom:3px solid #1a0e05;font-weight:700;letter-spacing:.04em}
+.hud small{display:block;font-weight:400;opacity:.7;font-size:12px}
+main{flex:1;overflow:auto;padding:12px}
+.win{border:10px solid var(--w3);border-radius:6px;box-shadow:inset 0 0 30px #000,0 4px 0 #1a0e05;background:radial-gradient(circle at 50% 30%,#6b5a3a,#241a10 80%);height:250px;position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.win::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,#0003 3px 4px);pointer-events:none}
+.win svg{height:92%;animation:br 3s ease-in-out infinite alternate}
+@keyframes br{to{transform:translateY(-4px)}}
+.win .em{position:absolute;top:40%;width:100%;text-align:center;opacity:.5}
+.bar{height:6px;background:#0007;margin-top:6px;border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);width:100%}
+.bub{margin:10px 0;background:var(--cream);color:#2a1a0e;border-radius:10px;padding:10px 12px;min-height:48px;font-style:italic;position:relative}
+.bub::before{content:"";position:absolute;top:-8px;left:30px;border:8px solid transparent;border-top:0;border-bottom-color:var(--cream)}
+.btn{display:block;width:100%;border:3px solid #1a0e05;border-radius:8px;padding:14px;margin-bottom:8px;font-weight:700;font-size:17px;background:linear-gradient(var(--gold),#a8751f);color:#2a1a0e;box-shadow:0 3px 0 #1a0e05}
+.btn.r{background:linear-gradient(#d4453a,var(--red));color:#fff}
+.btn.g{background:linear-gradient(#6fae5a,#3d7a2e);color:#fff}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.btn:disabled{opacity:.4}
+.hint{text-align:center;margin:6px 0 10px;font-size:15px}
+details{background:#00000055;border:2px solid var(--w3);border-radius:8px;padding:8px 12px;margin-top:10px}
+summary{font-weight:700;cursor:pointer}
+details li{margin:4px 0}
+.ov{position:fixed;inset:0;z-index:9;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+#out{background:#000f}
+#out.on{display:flex}
+#js{background:#8b0000e0;font-size:34px;font-weight:900;color:#fff;animation:sh .12s infinite}
+@keyframes sh{25%{transform:translate(8px,-6px)}75%{transform:translate(-8px,6px)}}
+#go{background:#000e;z-index:10}
+.big{font-size:28px;margin:0 0 10px;color:var(--gold)}
+.ov .btn{max-width:320px}
+</style>
+</head>
+<body>
+<div class="hud"><div>💰 <span id="mo">0</span> ₽<small id="sv"></small></div><div id="hp"></div></div>
+<main>
+ <div class="win" id="win"><div class="em" id="em">Ночь. За окошком пусто…</div></div>
+ <div class="bar" id="pb" style="display:none"><i id="pf"></i></div>
+ <div class="bub" id="bb">Ждём посетителей…</div>
+ <div id="ac"></div>
+ <details open><summary>📖 Правила смены</summary>
+  <ul style="padding-left:18px;margin:6px 0">
+   <li>У человека на полу <b>есть тень</b>.</li>
+   <li>Два обычных глаза, лицо на месте.</li>
+   <li>Обычная улыбка и шея, нормальный цвет кожи.</li>
+   <li>Человек не говорит странных вещей.</li>
+   <li><b>Любое отклонение</b> — аномалия. Закройте окно!</li>
+  </ul>
+  <div style="opacity:.75;font-size:14px">Человека: впустить → сфотографировать → распечатать → оплата → отдать фото → проводить. Аномалию впустите — потеряете рассудок. Обидите человека — потеряете деньги. Иногда вырубается свет: быстро жмите на рубильник.</div>
+ </details>
+</main>
+<div class="ov" id="out"><p class="big">⚡ СВЕТ ОТКЛЮЧИЛСЯ</p><p>Что-то движется в темноте. Включите рубильник!</p><button class="btn r" id="bt">🔌 Рубильник (0/5)</button></div>
+<div class="ov" id="js">👁 АНОМАЛИЯ ВОШЛА!</div>
+<div class="ov" id="go"><p class="big">Вы потеряли рассудок</p><p id="gs"></p><button class="btn g" onclick="start()">Новая ночь</button></div>
+<script>
+const $=id=>document.getElementById(id);
+const R=(a,b)=>a+Math.random()*(b-a),pk=a=>a[Math.floor(Math.random()*a.length)];
+const SKIN=["#f0c9a0","#d9a577","#a8714a","#6e4529","#f5d7bd"],HC=["#2a1b12","#6b3a1a","#c9a45a","#999","#8b2d1a","#111"],SH=["#7a2e2e","#2e4a7a","#3d6b3d","#7a6a2e","#5a3a6a","#555"];
+const SRV=[["фото на паспорт",300],["семейный портрет",800],["красивая открытка",500],["портрет на память",1200]];
+const OKL=["Добрый вечер! Хочу","Здравствуйте, мне нужно","Можно, пожалуйста,"],BADL=["Я уже был у вас вчера. И позавчера. Сделайте","Не смотрите на мои ноги. Мне нужно","Быстрее. Он идёт за мной. Сделайте"];
+const TELLS=["noshadow","noface","eyes3","eyes1","black","wide","neck","green","talk"];
+function mk(ano){
+ const o={skin:pk(SKIN),hs:pk([0,1,2]),hc:pk(HC),sh:pk(SH),hat:Math.random()<.3,gl:Math.random()<.3,t:[],ano};
+ if(ano){const a=[...TELLS].sort(()=>Math.random()-.5);o.t=[a[0]];if(Math.random()<.4)o.t.push(a[1]);if(o.t.includes("noface"))o.t=["noface"];
+  if(o.t.includes("eyes1")&&o.t.includes("eyes3"))o.t=["eyes3"]}
+ const s=pk(SRV);o.srv=s;o.weird=ano&&(o.t.includes("talk")||Math.random()<.4);
+ o.say=(o.weird?pk(BADL):pk(OKL))+" "+s[0]+".";return o}
+function svg(o){
+ const h=k=>o.t.includes(k),hy=h("neck")?28:62,sk=h("green")?"#9bb88a":o.skin;
+ let s=`<svg viewBox="0 -20 120 180" xmlns="http://www.w3.org/2000/svg">`;
+ if(!h("noshadow"))s+=`<ellipse cx="60" cy="156" rx="36" ry="6" fill="#000b"/>`;
+ s+=`<rect x="22" y="100" width="76" height="58" rx="14" fill="${o.sh}"/><rect x="52" y="${hy+20}" width="16" height="${86-hy}" fill="${sk}"/>`;
+ if(o.hs==1)s+=`<rect x="32" y="${hy-28}" width="56" height="62" rx="22" fill="${o.hc}"/>`;
+ s+=`<ellipse cx="60" cy="${hy}" rx="25" ry="29" fill="${sk}"/>`;
+ if(o.hs<2)s+=`<path d="M34 ${hy-4}Q34 ${hy-34} 60 ${hy-34}Q86 ${hy-34} 86 ${hy-4}Q60 ${hy-18} 34 ${hy-4}Z" fill="${o.hc}"/>`;
+ if(!h("noface")){
+  const e=h("eyes1")?[[60,hy-2]]:h("eyes3")?[[47,hy-2],[73,hy-2],[60,hy-16]]:[[47,hy-2],[73,hy-2]];
+  e.forEach(([x,y])=>s+=h("black")?`<circle cx="${x}" cy="${y}" r="7.5" fill="#000"/>`:`<circle cx="${x}" cy="${y}" r="6" fill="#fff"/><circle cx="${x}" cy="${y}" r="2.6" fill="#222"/>`);
+  if(o.gl&&!h("eyes1")&&!h("eyes3"))s+=`<circle cx="47" cy="${hy-2}" r="9" fill="none" stroke="#222" stroke-width="2"/><circle cx="73" cy="${hy-2}" r="9" fill="none" stroke="#222" stroke-width="2"/>`;
+  s+=h("wide")?`<path d="M36 ${hy+12}Q60 ${hy+38} 84 ${hy+12}Q60 ${hy+22} 36 ${hy+12}Z" fill="#400" stroke="#fff" stroke-width="2"/>`:`<path d="M51 ${hy+14}Q60 ${hy+20} 69 ${hy+14}" stroke="#633" fill="none" stroke-width="2.5"/>`}
+ if(o.hat)s+=`<rect x="36" y="${hy-42}" width="48" height="18" fill="#222"/><rect x="28" y="${hy-26}" width="64" height="5" fill="#222"/>`;
+ return s+"</svg>"}
+let G;
+function start(){G={mo:0,sv:3,n:0,st:"idle",v:null,arr:R(3,8),pat:0,out:0,taps:0,nout:R(35,60),pp:0,pr:0,over:0};$("go").style.display="none";$("out").classList.remove("on");ui()}
+function ui(){
+ $("mo").textContent=G.mo;$("sv").textContent="Обслужено: "+G.n;$("hp").textContent="🧠".repeat(G.sv)+"🖤".repeat(3-G.sv);
+ const v=G.v,st=G.st;
+ $("win").innerHTML=v?svg(v):'<div class="em">Ночь. За окошком пусто…</div>';
+ $("pb").style.display=st=="at"||G.pr?"block":"none";
+ const b=(t,f,c="")=>`<button class="btn ${c}" onclick="${f}">${t}</button>`;
+ let h="",t=v?v.say:"Ждём посетителей…";
+ if(st=="at")h=b("✅ Впустить","let()","g")+b("🚪 Закрыть окно и прогнать","drive()","r");
+ else if(st=="photo"){t="«Сфотографируйте меня.»";h='<div class="hint">📷 Сфотографируйте клиента в реальной жизни</div>'+b("📸 Сфоткал","G.st='print';ui()")}
+ else if(st=="print"){t="Печать фото…";h=b("🖨 Распечатать фото","pr()")}
+ else if(st=="pay"){t=`«Сколько с меня?» — ${v.srv[1]} ₽`;h=b("💰 Принять оплату "+v.srv[1]+" ₽","G.mo+=G.v.srv[1];G.st='give';ui()")}
+ else if(st=="give"){t="«Можно забрать фото?»";h=b("🖼 Отдать фото","G.st='send';ui()")}
+ else if(st=="send"){t="«Спасибо! Доброй ночи!»";h=b("👋 Отправить по своим делам","fin()","g")}
+ $("bb").textContent=t;$("ac").innerHTML=h}
+function spawn(){G.v=mk(Math.random()<.45);G.st="at";G.pat=25;ui()}
+function next(){G.v=null;G.st="idle";G.arr=R(5,20);ui()}
+function drive(){
+ if(G.v.ano){G.n++;note("Аномалия ушла во тьму.")}else{G.mo=Math.max(0,G.mo-150);note("Клиент ушёл обиженным (−150 ₽).")}
+ next()}
+function note(t){setTimeout(()=>{if(G.st=="idle")$("bb").textContent=t},30)}
+function let_(){
+ if(G.v.ano)return scare();
+ G.st="photo";ui()}
+
+function pr(){if(G.out)return $("bb").textContent="Нет света! Принтер не работает.";G.pr=1;G.pp=0;$("pb").style.display="block";$("ac").innerHTML=""}
+function fin(){G.n++;next()}
+function scare(){
+ G.sv--;const j=$("js");j.style.display="flex";setTimeout(()=>j.style.display="none",900);
+ if(G.sv<=0){setTimeout(over,900)}
+ next()}
+function over(){G.over=1;$("gs").textContent=`Выручка: ${G.mo} ₽ · Обслужено: ${G.n}`;$("go").style.display="flex"}
+$("bt").onclick=()=>{G.taps++;$("bt").textContent=`🔌 Рубильник (${G.taps}/5)`;if(G.taps>=5){G.out=0;G.nout=R(35,70);$("out").classList.remove("on");$("bt").textContent="🔌 Рубильник (0/5)"}};
+setInterval(()=>{
+ if(!G||G.over)return;
+ const d=.1;
+ if(!G.out){G.nout-=d;if(G.nout<=0){G.out=1;G.taps=0;$("out").classList.add("on")}}
+ if(G.st=="idle"){G.arr-=d;if(G.arr<=0)spawn()}
+ if(G.st=="at"){G.pat-=d*(G.out?2.5:1);$("pf").style.width=G.pat/25*100+"%";
+  if(G.pat<=0){if(G.v.ano)scare();else{G.mo=Math.max(0,G.mo-100);next();note("Клиент не дождался и ушёл (−100 ₽).")}}}
+ if(G.pr&&!G.out){G.pp+=d/3;$("pf").style.width=G.pp*100+"%";if(G.pp>=1){G.pr=0;G.st="pay";ui()}}
+},100);
+start();
+</script>
+</body>
+</html>
