@@ -10,14 +10,14 @@
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{background:repeating-linear-gradient(90deg,var(--w1) 0 38px,#24150a 38px 40px);color:var(--cream);font:16px/1.35 Georgia,"Times New Roman",serif;display:flex;flex-direction:column;overflow:hidden}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,#000b 100%)}
+body::after{content:"";position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,#000b 100%)}
 button{font:inherit}
 .hud{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:linear-gradient(var(--w3),var(--w2));border-bottom:3px solid #1a0e05;font-weight:700;letter-spacing:.04em}
 .hud small{display:block;font-weight:400;opacity:.7;font-size:12px}
-main{flex:1;overflow:auto;padding:12px}
-.win{border:10px solid var(--w3);border-radius:6px;box-shadow:inset 0 0 30px #000,0 4px 0 #1a0e05;background:radial-gradient(circle at 50% 30%,#6b5a3a,#241a10 80%);height:250px;position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
-.win::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,#0003 3px 4px);pointer-events:none}
-.win svg{height:92%;animation:br 3s ease-in-out infinite alternate}
+main{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column}.bub,#ac,.bar{flex:none}
+.win{border:10px solid var(--w3);border-radius:6px;box-shadow:inset 0 0 30px #000,0 4px 0 #1a0e05;background:radial-gradient(circle at 50% 30%,#6b5a3a,#241a10 80%);flex:1;min-height:300px;position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.win::before{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:repeating-linear-gradient(0deg,transparent 0 3px,#0003 3px 4px);pointer-events:none}
+.win .per{height:96%;position:relative;z-index:1;animation:br 3s ease-in-out infinite alternate}.win .fur{position:absolute;left:0;top:0;width:100%;height:100%}.win::before{z-index:2}
 @keyframes br{to{transform:translateY(-4px)}}
 .win .em{position:absolute;top:40%;width:100%;text-align:center;opacity:.5}
 .bar{height:6px;background:#0007;margin-top:6px;border-radius:3px;overflow:hidden}
@@ -33,10 +33,10 @@ main{flex:1;overflow:auto;padding:12px}
 details{background:#00000055;border:2px solid var(--w3);border-radius:8px;padding:8px 12px;margin-top:10px}
 summary{font-weight:700;cursor:pointer}
 details li{margin:4px 0}
-.ov{position:fixed;inset:0;z-index:9;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+.ov{position:fixed;top:0;left:0;right:0;bottom:0;z-index:9;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
 #out{background:#000f}
 #out.on{display:flex}
-#js{background:#000;font-size:34px;font-weight:900;color:#fff;animation:sh .08s infinite;z-index:20}#js svg{width:90%;max-width:380px;animation:zm .4s ease-out}@keyframes zm{from{transform:scale(.3)}to{transform:scale(1.15)}}.fl{position:absolute;inset:0;background:#fff;animation:fo .6s forwards;z-index:3}@keyframes fo{from{opacity:1}to{opacity:0}}
+.ov{width:100%;height:100%}#js{padding:0;font-size:34px;font-weight:900;animation:sh .08s infinite;z-index:20}#js svg{width:100%;height:80%;animation:zm .4s ease-out}.inv svg{animation:zm .4s,iv .15s steps(1) infinite}@keyframes iv{50%{filter:invert(1)}}.zz svg{animation:zz .1s linear infinite}@keyframes zz{to{transform:scale(1.25) rotate(3deg)}}@keyframes zm{from{transform:scale(.3)}to{transform:scale(1.15)}}.fl{position:absolute;top:0;left:0;right:0;bottom:0;background:#fff;animation:fo .6s forwards;z-index:3}@keyframes fo{from{opacity:1}to{opacity:0}}
 @keyframes sh{25%{transform:translate(8px,-6px)}75%{transform:translate(-8px,6px)}}
 #go{background:#000e;z-index:10}
 .big{font-size:28px;margin:0 0 10px;color:var(--gold)}
@@ -50,19 +50,9 @@ details li{margin:4px 0}
  <div class="bar" id="pb" style="display:none"><i id="pf"></i></div>
  <div class="bub" id="bb">Ждём посетителей…</div>
  <div id="ac"></div>
- <details open><summary>📖 Правила смены</summary>
-  <ul style="padding-left:18px;margin:6px 0">
-   <li>У человека на полу <b>есть тень</b>.</li>
-   <li>Два обычных глаза, лицо на месте.</li>
-   <li>Обычная улыбка и шея, нормальный цвет кожи.</li>
-   <li>Человек не говорит странных вещей.</li>
-   <li><b>Любое отклонение</b> — аномалия. Закройте окно!</li>
-  </ul>
-  <div style="opacity:.75;font-size:14px">Человека: впустить → сфотографировать → распечатать → оплата → отдать фото → проводить. Аномалию впустите — потеряете рассудок. Обидите человека — потеряете деньги. Иногда вырубается свет: быстро жмите на рубильник.</div>
- </details>
 </main>
 <div class="ov" id="out"><p class="big">⚡ СВЕТ ОТКЛЮЧИЛСЯ</p><p>Что-то движется в темноте. Включите рубильник!</p><button class="btn r" id="bt">🔌 Рубильник (0/5)</button></div>
-<div class="ov" id="js"><svg viewBox="0 0 200 200"><ellipse cx="100" cy="100" rx="70" ry="90" fill="#d8d2c4"/><circle cx="68" cy="80" r="20" fill="#000"/><circle cx="132" cy="80" r="20" fill="#000"/><circle cx="68" cy="80" r="3" fill="#fff"/><circle cx="132" cy="80" r="3" fill="#fff"/><path d="M55 125Q100 215 145 125Q100 140 55 125Z" fill="#300"/><path d="M60 128l8 14 8-12 8 16 8-14 8 18 8-16 8 14 8-12 8 12" stroke="#fff" fill="none" stroke-width="3"/></svg><span id="jt" style="color:#ff2a2a"></span></div>
+<div class="ov" id="js"></div>
 <div class="ov" id="go"><p class="big">Вы потеряли рассудок</p><p id="gs"></p><button class="btn g" onclick="start()">Новая ночь</button></div>
 <script>
 const $=id=>document.getElementById(id);
@@ -77,11 +67,37 @@ function mk(ano){
   if(o.t.includes("eyes1")&&o.t.includes("eyes3"))o.t=["eyes3"]}
  const s=pk(SRV);o.srv=s;o.weird=ano&&(o.t.includes("talk")||Math.random()<.4);
  o.say=(o.weird?pk(BADL):pk(OKL))+" "+s[0]+".";return o}
-function svg(o){
+const POSE=[[0,0,0],[160,160,0],[90,90,0],[170,0,8],[0,170,-8],[-60,-60,0],[30,30,0],[120,20,-10],[20,120,10],[0,0,20],[0,0,-20],[90,0,15],[0,90,-15],[140,140,0],[60,60,12],[180,0,0],[0,180,0],[-30,100,-12],[100,-30,12],[45,135,0]];
+const FUR=`<svg class="fur" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice"><rect width="300" height="300" fill="#2a1d12"/><rect width="300" height="250" fill="#3a2716"/><path d="M0 40h300M0 80h300M0 120h300M0 160h300M0 200h300" stroke="#2a1b0e" stroke-width="2"/><rect y="250" width="300" height="50" fill="#1b1008"/><path d="M0 262h300M0 278h300" stroke="#2a1b0e" stroke-width="2"/><rect x="8" y="70" width="64" height="180" fill="#4a3018" stroke="#1b1008" stroke-width="3"/><path d="M8 115h64M8 160h64M8 205h64" stroke="#1b1008" stroke-width="3"/><g><rect x="14" y="85" width="8" height="30" fill="#7a2e2e"/><rect x="24" y="90" width="7" height="25" fill="#2e4a7a"/><rect x="33" y="82" width="9" height="33" fill="#3d6b3d"/><rect x="46" y="92" width="8" height="23" fill="#a8751f"/><rect x="16" y="130" width="10" height="30" fill="#5a3a6a"/><rect x="28" y="136" width="8" height="24" fill="#7a2e2e"/><rect x="40" y="128" width="9" height="32" fill="#555"/><rect x="18" y="178" width="30" height="27" fill="#e8d6a8"/></g><circle cx="150" cy="45" r="20" fill="#e8d6a8" stroke="#5a3a1e" stroke-width="4"/><path d="M150 45V32M150 45l10 6" stroke="#222" stroke-width="2"/><rect x="92" y="22" width="30" height="42" fill="#1b1008" stroke="#a8751f" stroke-width="3"/><circle cx="107" cy="40" r="8" fill="#6b5a3a"/><rect x="215" y="170" width="78" height="80" fill="#4a3018" stroke="#1b1008" stroke-width="3"/><path d="M215 210h78" stroke="#1b1008" stroke-width="3"/><circle cx="254" cy="190" r="3" fill="#d9a441"/><circle cx="254" cy="230" r="3" fill="#d9a441"/><circle cx="254" cy="148" r="34" fill="#ffd27a" opacity=".13"/><path d="M240 170l6-30h16l6 30z" fill="#d9a441" opacity=".85"/><path d="M190 250l4-24h22l4 24z" fill="#7a3d1e"/><ellipse cx="195" cy="214" rx="6" ry="14" fill="#2f6b3a" transform="rotate(-25 195 214)"/><ellipse cx="212" cy="212" rx="6" ry="15" fill="#3d8a4a" transform="rotate(25 212 212)"/><ellipse cx="203" cy="206" rx="5" ry="16" fill="#2f6b3a"/></svg>`;
+const PAL=[["#000","#d8d2c4","#ff0000"],["#1a0000","#c9d9c0","#ff3030"],["#000a14","#b9cde0","#00e5ff"],["#0a0a00","#e6e0a0","#ffd400"],["#fff","#111","#f00"],["#10001a","#d6c4e0","#c0f"]];
+const TXT=["НЕ СМОТРИ","ОН ЗДЕСЬ","Я ВИЖУ ТЕБЯ","ТЫ ВПУСТИЛ МЕНЯ","БЕГИ","ТЫ НЕ ОДИН","ПОЗДНО","ОБЕРНИСЬ","Я ЗА ТОБОЙ","ТЕПЕРЬ ТЫ МОЙ","НЕ ЗАКРЫВАЙ ГЛАЗА","СЮДА…"];
+function face(p){
+ const r=n=>Math.floor(Math.random()*n),f=p[1],a=p[2],z=r(5),e=r(6),m=r(6),x=r(6);
+ let s='<svg viewBox="0 0 200 240">';
+ if(x==3)s+=`<path d="M45 50L20 0 70 35zM155 50L180 0 130 35z" fill="#000"/>`;
+ if(x==4)s+=`<g fill="${f}"><ellipse cx="14" cy="70" rx="26" ry="8"/><ellipse cx="190" cy="110" rx="26" ry="8"/><ellipse cx="10" cy="170" rx="26" ry="8"/><ellipse cx="186" cy="200" rx="26" ry="8"/></g>`;
+ if(x==5)s+=`<path d="M40 60q-30 80 0 170M60 40q-20 90 5 190M150 40q25 90 0 190M170 70q20 80-5 160" stroke="#000" stroke-width="4" fill="none"/>`;
+ s+=[`<ellipse cx="100" cy="120" rx="70" ry="95" fill="${f}"/>`,`<ellipse cx="100" cy="125" rx="48" ry="108" fill="${f}"/>`,`<ellipse cx="100" cy="125" rx="88" ry="78" fill="${f}"/>`,`<path d="M30 110a70 80 0 0 1 140 0v30q0 20-25 30v30h-90v-30q-25-10-25-30z" fill="${f}"/>`,`<ellipse cx="100" cy="110" rx="72" ry="88" fill="${f}"/><path d="M40 190q5 40 10 0M80 200q5 35 10 0M120 195q5 45 10 0M150 185q5 30 10 0" stroke="${f}" stroke-width="9" fill="none" stroke-linecap="round"/>`][z];
+ s+=[`<circle cx="68" cy="95" r="22" fill="#000"/><circle cx="132" cy="95" r="22" fill="#000"/><circle cx="68" cy="95" r="3" fill="#fff"/><circle cx="132" cy="95" r="3" fill="#fff"/>`,`<circle cx="68" cy="95" r="20" fill="#fff" stroke="#000" stroke-width="3"/><circle cx="132" cy="95" r="20" fill="#fff" stroke="#000" stroke-width="3"/><circle cx="68" cy="95" r="3" fill="${a}"/><circle cx="132" cy="95" r="3" fill="${a}"/>`,[60,100,140].map(q=>[80,112].map(y=>`<circle cx="${q}" cy="${y}" r="9" fill="#000"/><circle cx="${q+2}" cy="${y-2}" r="2" fill="#fff"/>`).join("")).join(""),`<ellipse cx="100" cy="92" rx="40" ry="28" fill="#fff" stroke="#000" stroke-width="3"/><circle cx="100" cy="92" r="14" fill="${a}"/><circle cx="100" cy="92" r="6" fill="#000"/>`,`<path d="M50 75l32 32M82 75l-32 32M118 75l32 32M150 75l-32 32" stroke="#000" stroke-width="8"/>`,`<circle cx="68" cy="95" r="20" fill="#000"/><circle cx="132" cy="95" r="20" fill="#000"/><path d="M68 115v75M132 115v95" stroke="${a}" stroke-width="7"/>`][e];
+ const t=Array.from({length:9},(_,i)=>`${52+i*12} ${i%2?172:158}`).join("L");
+ s+=[`<path d="M48 150Q100 235 152 150Q100 168 48 150Z" fill="#200"/><path d="M${t}" stroke="#fff" stroke-width="3" fill="none"/>`,`<path d="M55 160H145" stroke="#000" stroke-width="4"/>`+[65,80,95,110,125,135].map(q=>`<path d="M${q} 150v20" stroke="#000" stroke-width="3"/>`).join(""),"",`<path d="M28 135Q100 225 172 135Q100 170 28 135Z" fill="#200" stroke="#fff" stroke-width="3"/>`,`<ellipse cx="100" cy="170" rx="24" ry="36" fill="#000"/>`,`<path d="M100 130V215" stroke="#000" stroke-width="10"/><path d="M100 140q-30 30 0 70q30-40 0-70" fill="#300"/>`][m];
+ if(x==1)s+=`<path d="M100 25l-10 30 15 25-12 30M60 50l20 25M150 60l-25 30" stroke="#000" stroke-width="3" fill="none"/>`;
+ if(x==2)s+=`<path d="M30 0v40M70 0v70M110 0v30M150 0v60M180 0v35" stroke="${a}" stroke-width="8" fill="none"/>`;
+ return s+"</g></svg>"}
+function scream(){
+ const j=$("js"),p=pk(PAL);
+ j.style.background=p[0];j.style.color=p[2];j.className="ov "+pk(["","inv","zz"]);
+ j.innerHTML=face(p)+`<span>${pk(TXT)}</span>`;j.style.display="flex";
+ try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain(),n=a.currentTime;o.type=pk(["sawtooth","square","triangle"]);o.frequency.setValueAtTime(R(500,1500),n);o.frequency.exponentialRampToValueAtTime(R(40,120),n+1);g.gain.setValueAtTime(.7,n);g.gain.exponentialRampToValueAtTime(.001,n+1.1);o.connect(g);g.connect(a.destination);o.start();o.stop(n+1.1)}catch(e){}
+ if(navigator.vibrate)navigator.vibrate([200,80,300]);
+ setTimeout(()=>j.style.display="none",1300)}
+function svg(o,ps=0){
  const h=k=>o.t.includes(k),hy=h("neck")?28:62,sk=h("green")?"#9bb88a":o.skin;
- let s=`<svg viewBox="0 -20 120 180" xmlns="http://www.w3.org/2000/svg">`;
+ const [la,ra,TT]=POSE[ps%20],arm=(x,a)=>`<g transform="translate(${x} 108) rotate(${a})"><rect x="-5" y="0" width="10" height="38" rx="5" fill="${o.sh}"/><circle cy="42" r="7" fill="${sk}"/></g>`;
+ let s=`<svg class="per" viewBox="-30 -20 180 180" xmlns="http://www.w3.org/2000/svg">`;
  if(!h("noshadow"))s+=`<ellipse cx="60" cy="156" rx="36" ry="6" fill="#000b"/>`;
  s+=`<rect x="22" y="100" width="76" height="58" rx="14" fill="${o.sh}"/><rect x="52" y="${hy+20}" width="16" height="${86-hy}" fill="${sk}"/>`;
+ s+=arm(28,la)+arm(92,-ra)+`<g transform="rotate(${TT} 60 ${hy+25})">`;
  if(o.hs==1)s+=`<rect x="32" y="${hy-28}" width="56" height="62" rx="22" fill="${o.hc}"/>`;
  s+=`<ellipse cx="60" cy="${hy}" rx="25" ry="29" fill="${sk}"/>`;
  if(o.hs<2)s+=`<path d="M34 ${hy-4}Q34 ${hy-34} 60 ${hy-34}Q86 ${hy-34} 86 ${hy-4}Q60 ${hy-18} 34 ${hy-4}Z" fill="${o.hc}"/>`;
@@ -91,13 +107,13 @@ function svg(o){
   if(o.gl&&!h("eyes1")&&!h("eyes3"))s+=`<circle cx="47" cy="${hy-2}" r="9" fill="none" stroke="#222" stroke-width="2"/><circle cx="73" cy="${hy-2}" r="9" fill="none" stroke="#222" stroke-width="2"/>`;
   s+=h("wide")?`<path d="M36 ${hy+12}Q60 ${hy+38} 84 ${hy+12}Q60 ${hy+22} 36 ${hy+12}Z" fill="#400" stroke="#fff" stroke-width="2"/>`:`<path d="M51 ${hy+14}Q60 ${hy+20} 69 ${hy+14}" stroke="#633" fill="none" stroke-width="2.5"/>`}
  if(o.hat)s+=`<rect x="36" y="${hy-42}" width="48" height="18" fill="#222"/><rect x="28" y="${hy-26}" width="64" height="5" fill="#222"/>`;
- return s+"</svg>"}
+ return s+"</g></svg>"}
 let G;
 function start(){G={mo:0,sv:3,n:0,st:"idle",v:null,arr:R(3,8),pat:0,out:0,taps:0,nout:R(35,60),pp:0,pr:0,over:0};$("go").style.display="none";$("out").classList.remove("on");ui()}
 function ui(){
  $("mo").textContent=G.mo;$("sv").textContent="Обслужено: "+G.n;$("hp").textContent="🧠".repeat(G.sv)+"🖤".repeat(3-G.sv);
  const v=G.v,st=G.st;
- $("win").innerHTML=v?svg(v):'<div class="em">Ночь. За окошком пусто…</div>';
+ $("win").innerHTML=FUR+(v?svg(v,G.pose||0):'<div class="em">Ночь. За окошком пусто…</div>');
  $("pb").style.display=st=="at"||G.pr?"block":"none";
  const b=(t,f,c="")=>`<button class="btn ${c}" onclick="${f}">${t}</button>`;
  let h="",t=v?v.say:"Ждём посетителей…";
@@ -108,14 +124,13 @@ function ui(){
  else if(st=="give"){t="«Можно забрать фото?»";h=b("🖼 Отдать фото","G.st='send';ui()")}
  else if(st=="send"){t="«Спасибо! Доброй ночи!»";h=b("👋 Отправить по своим делам","fin()","g")}
  $("bb").textContent=t;$("ac").innerHTML=h}
-function spawn(){G.v=mk(Math.random()<.45);G.st="at";G.pat=25;ui()}
+function spawn(){G.v=mk(Math.random()<.45);G.pose=0;G.st="at";G.pat=25;ui()}
 function next(){G.v=null;G.st="idle";G.arr=R(5,20);ui()}
 function drive(){
  if(G.v.ano){G.n++;note("Аномалия ушла во тьму.")}else{G.mo=Math.max(0,G.mo-150);scream("ОН БЫЛ ЧЕЛОВЕКОМ!");note("Клиент ушёл обиженным (−150 ₽).")}
  next()}
 function note(t){setTimeout(()=>{if(G.st=="idle")$("bb").textContent=t},30)}
-function let_(){
- if(G.v.ano)return scare();
+function let_(){ 
  G.st="photo";ui()}
 
 function pr(){if(G.out)return $("bb").textContent="Нет света! Принтер не работает.";G.pr=1;G.pp=0;$("pb").style.display="block";$("ac").innerHTML=""}
@@ -124,11 +139,7 @@ function scare(){
  G.sv--;scream("АНОМАЛИЯ!");
  if(G.sv<=0){setTimeout(over,1400)}
  next()}
-function shot(){const f=document.createElement("div");f.className="fl";$("win").appendChild(f);$("ac").innerHTML="";$("bb").textContent="📸 Вспышка!";setTimeout(()=>{G.st="print";ui()},600)}
-function scream(t){const j=$("js");$("jt").textContent=t;j.style.display="flex";
- try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain(),n=a.currentTime;o.type="sawtooth";o.frequency.setValueAtTime(900,n);o.frequency.exponentialRampToValueAtTime(60,n+1);g.gain.setValueAtTime(.7,n);g.gain.exponentialRampToValueAtTime(.001,n+1.1);o.connect(g);g.connect(a.destination);o.start();o.stop(n+1.1)}catch(e){}
- if(navigator.vibrate)navigator.vibrate([200,80,300]);
- setTimeout(()=>j.style.display="none",1200)}
+function shot(){const f=document.createElement("div");f.className="fl";$("win").appendChild(f);$("ac").innerHTML="";$("bb").textContent="📸 Вспышка!";G.st="shot";setTimeout(()=>{if(G.v.ano)return scare();G.st="print";ui()},600)}
 function over(){G.over=1;$("gs").textContent=`Выручка: ${G.mo} ₽ · Обслужено: ${G.n}`;$("go").style.display="flex"}
 $("bt").onclick=()=>{G.taps++;$("bt").textContent=`🔌 Рубильник (${G.taps}/5)`;if(G.taps>=5){G.out=0;G.nout=R(35,70);$("out").classList.remove("on");$("bt").textContent="🔌 Рубильник (0/5)"}};
 setInterval(()=>{
@@ -138,6 +149,7 @@ setInterval(()=>{
  if(G.st=="idle"){G.arr-=d;if(G.arr<=0)spawn()}
  if(G.st=="at"){G.pat-=d*(G.out?2.5:1);$("pf").style.width=G.pat/25*100+"%";
   if(G.pat<=0){if(G.v.ano)scare();else{G.mo=Math.max(0,G.mo-100);next();note("Клиент не дождался и ушёл (−100 ₽).")}}}
+ if(G.st=="photo"){G.pt=(G.pt||0)-d;if(G.pt<=0){G.pt=1.6;G.pose=Math.floor(Math.random()*20);$("win").innerHTML=FUR+svg(G.v,G.pose)}}
  if(G.pr&&!G.out){G.pp+=d/3;$("pf").style.width=G.pp*100+"%";if(G.pp>=1){G.pr=0;G.st="pay";ui()}}
 },100);
 start();
