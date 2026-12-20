@@ -36,7 +36,7 @@ details li{margin:4px 0}
 .ov{position:fixed;inset:0;z-index:9;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
 #out{background:#000f}
 #out.on{display:flex}
-#js{background:#8b0000e0;font-size:34px;font-weight:900;color:#fff;animation:sh .12s infinite}
+#js{background:#000;font-size:34px;font-weight:900;color:#fff;animation:sh .08s infinite;z-index:20}#js svg{width:90%;max-width:380px;animation:zm .4s ease-out}@keyframes zm{from{transform:scale(.3)}to{transform:scale(1.15)}}.fl{position:absolute;inset:0;background:#fff;animation:fo .6s forwards;z-index:3}@keyframes fo{from{opacity:1}to{opacity:0}}
 @keyframes sh{25%{transform:translate(8px,-6px)}75%{transform:translate(-8px,6px)}}
 #go{background:#000e;z-index:10}
 .big{font-size:28px;margin:0 0 10px;color:var(--gold)}
@@ -62,7 +62,7 @@ details li{margin:4px 0}
  </details>
 </main>
 <div class="ov" id="out"><p class="big">⚡ СВЕТ ОТКЛЮЧИЛСЯ</p><p>Что-то движется в темноте. Включите рубильник!</p><button class="btn r" id="bt">🔌 Рубильник (0/5)</button></div>
-<div class="ov" id="js">👁 АНОМАЛИЯ ВОШЛА!</div>
+<div class="ov" id="js"><svg viewBox="0 0 200 200"><ellipse cx="100" cy="100" rx="70" ry="90" fill="#d8d2c4"/><circle cx="68" cy="80" r="20" fill="#000"/><circle cx="132" cy="80" r="20" fill="#000"/><circle cx="68" cy="80" r="3" fill="#fff"/><circle cx="132" cy="80" r="3" fill="#fff"/><path d="M55 125Q100 215 145 125Q100 140 55 125Z" fill="#300"/><path d="M60 128l8 14 8-12 8 16 8-14 8 18 8-16 8 14 8-12 8 12" stroke="#fff" fill="none" stroke-width="3"/></svg><span id="jt" style="color:#ff2a2a"></span></div>
 <div class="ov" id="go"><p class="big">Вы потеряли рассудок</p><p id="gs"></p><button class="btn g" onclick="start()">Новая ночь</button></div>
 <script>
 const $=id=>document.getElementById(id);
@@ -101,8 +101,8 @@ function ui(){
  $("pb").style.display=st=="at"||G.pr?"block":"none";
  const b=(t,f,c="")=>`<button class="btn ${c}" onclick="${f}">${t}</button>`;
  let h="",t=v?v.say:"Ждём посетителей…";
- if(st=="at")h=b("✅ Впустить","let()","g")+b("🚪 Закрыть окно и прогнать","drive()","r");
- else if(st=="photo"){t="«Сфотографируйте меня.»";h='<div class="hint">📷 Сфотографируйте клиента в реальной жизни</div>'+b("📸 Сфоткал","G.st='print';ui()")}
+ if(st=="at")h=b("✅ Впустить","let_()","g")+b("🚪 Закрыть окно и прогнать","drive()","r");
+ else if(st=="photo"){t="«Сфотографируйте меня.»";h='<div class="hint">📷 Сфотографируйте клиента в реальной жизни</div>'+b("📸 Сфоткал","shot()")}
  else if(st=="print"){t="Печать фото…";h=b("🖨 Распечатать фото","pr()")}
  else if(st=="pay"){t=`«Сколько с меня?» — ${v.srv[1]} ₽`;h=b("💰 Принять оплату "+v.srv[1]+" ₽","G.mo+=G.v.srv[1];G.st='give';ui()")}
  else if(st=="give"){t="«Можно забрать фото?»";h=b("🖼 Отдать фото","G.st='send';ui()")}
@@ -111,7 +111,7 @@ function ui(){
 function spawn(){G.v=mk(Math.random()<.45);G.st="at";G.pat=25;ui()}
 function next(){G.v=null;G.st="idle";G.arr=R(5,20);ui()}
 function drive(){
- if(G.v.ano){G.n++;note("Аномалия ушла во тьму.")}else{G.mo=Math.max(0,G.mo-150);note("Клиент ушёл обиженным (−150 ₽).")}
+ if(G.v.ano){G.n++;note("Аномалия ушла во тьму.")}else{G.mo=Math.max(0,G.mo-150);scream("ОН БЫЛ ЧЕЛОВЕКОМ!");note("Клиент ушёл обиженным (−150 ₽).")}
  next()}
 function note(t){setTimeout(()=>{if(G.st=="idle")$("bb").textContent=t},30)}
 function let_(){
@@ -121,9 +121,14 @@ function let_(){
 function pr(){if(G.out)return $("bb").textContent="Нет света! Принтер не работает.";G.pr=1;G.pp=0;$("pb").style.display="block";$("ac").innerHTML=""}
 function fin(){G.n++;next()}
 function scare(){
- G.sv--;const j=$("js");j.style.display="flex";setTimeout(()=>j.style.display="none",900);
- if(G.sv<=0){setTimeout(over,900)}
+ G.sv--;scream("АНОМАЛИЯ!");
+ if(G.sv<=0){setTimeout(over,1400)}
  next()}
+function shot(){const f=document.createElement("div");f.className="fl";$("win").appendChild(f);$("ac").innerHTML="";$("bb").textContent="📸 Вспышка!";setTimeout(()=>{G.st="print";ui()},600)}
+function scream(t){const j=$("js");$("jt").textContent=t;j.style.display="flex";
+ try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain(),n=a.currentTime;o.type="sawtooth";o.frequency.setValueAtTime(900,n);o.frequency.exponentialRampToValueAtTime(60,n+1);g.gain.setValueAtTime(.7,n);g.gain.exponentialRampToValueAtTime(.001,n+1.1);o.connect(g);g.connect(a.destination);o.start();o.stop(n+1.1)}catch(e){}
+ if(navigator.vibrate)navigator.vibrate([200,80,300]);
+ setTimeout(()=>j.style.display="none",1200)}
 function over(){G.over=1;$("gs").textContent=`Выручка: ${G.mo} ₽ · Обслужено: ${G.n}`;$("go").style.display="flex"}
 $("bt").onclick=()=>{G.taps++;$("bt").textContent=`🔌 Рубильник (${G.taps}/5)`;if(G.taps>=5){G.out=0;G.nout=R(35,70);$("out").classList.remove("on");$("bt").textContent="🔌 Рубильник (0/5)"}};
 setInterval(()=>{
